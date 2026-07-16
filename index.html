@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Attenzex — Track. Calculate. Bunk Smart.</title>
+
+  <!-- Load Space Mono and DM Sans from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+    rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+
+  <!-- QR Code generation library CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface": "#141716",
+            "surface-dim": "#141716",
+            "background": "#0d0f0e",
+            "primary-fixed": "#00ffc2",
+            "on-background": "#e8ede9",
+            "primary-container": "#00ffc2",
+            "on-primary-fixed": "#0d0f0e",
+            "on-primary-container": "#0d0f0e",
+            "secondary": "#4a5e4e",
+            "text-muted": "#4a5e4e",
+            "surface-container": "#141716",
+            "surface-container-lowest": "#0d0f0e"
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "12px",
+            "xl": "24px",
+            "24": "24px",
+            "full": "9999px"
+          },
+          spacing: {
+            "margin-mobile": "20px",
+            "container-max": "1200px",
+            "stack-sm": "8px",
+            "stack-md": "16px",
+            "gutter": "24px",
+            "section-gap": "120px",
+            "stack-lg": "32px"
+          },
+          fontFamily: {
+            "sans": ["DM Sans", "sans-serif"],
+            "mono": ["Space Mono", "monospace"],
+            "label-caps": ["Space Mono", "monospace"],
+            "display-lg": ["DM Sans", "sans-serif"],
+            "body-sm": ["DM Sans", "sans-serif"],
+            "body-lg": ["DM Sans", "sans-serif"],
+            "headline-md": ["DM Sans", "sans-serif"],
+            "display-lg-mobile": ["DM Sans", "sans-serif"]
+          }
+        },
+      },
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0d0f0e;
+      --surface: #141716;
+      --primary: #00ffc2;
+      --text: #e8ede9;
+      --text-muted: #4a5e4e;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .font-mono,
+    .font-label-caps {
+      font-family: 'Space Mono', monospace;
+    }
+
+    /* Scroll progress bar */
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: var(--primary);
+      z-index: 100;
+      width: 0%;
+      transition: width 0.1s ease-out;
+      box-shadow: 0 0 10px var(--primary);
+    }
+
+    /* Glass card design with neon green border glow on hover */
+    .glass-card {
+      background: rgba(20, 23, 22, 0.85);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(0, 255, 194, 0.12);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .glass-card:hover {
+      border-color: rgba(0, 255, 194, 0.4);
+      background: #191e1c;
+      box-shadow: 0 0 30px rgba(0, 255, 194, 0.15);
+      transform: translateY(-2px);
+    }
+
+    .neon-glow {
+      box-shadow: 0 0 20px rgba(0, 255, 194, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    .neon-glow:hover {
+      box-shadow: 0 0 35px rgba(0, 255, 194, 0.7);
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    /* Phone mockup scan animation */
+    .scan-line {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--primary);
+      box-shadow: 0 0 15px var(--primary), 0 0 5px #ffffff;
+      z-index: 30;
+      animation: sweep 3s infinite ease-in-out;
+      pointer-events: none;
+    }
+
+    @keyframes sweep {
+      0% {
+        top: 0%;
+        opacity: 0;
+      }
+
+      5% {
+        opacity: 1;
+      }
+
+      95% {
+        opacity: 1;
+      }
+
+      100% {
+        top: 100%;
+        opacity: 0;
+      }
+    }
+
+    /* "How It Works" intersection observer transitions */
+    .step-card {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .step-card.appear {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #191e1c;
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--primary);
+    }
+
+    /* Navbar scroll styling */
+    header {
+      transition: background-color 0.3s, border-color 0.3s;
+    }
+
+    header.scrolled {
+      background-color: rgba(13, 15, 14, 0.95) !important;
+      border-bottom-color: rgba(0, 255, 194, 0.2) !important;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Mobile menu animations */
+    #mobile-menu {
+      transform: translateY(-100%);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    #mobile-menu.open {
+      transform: translateY(0);
+    }
+  </style>
+</head>
+
+<body class="font-sans text-on-background selection:bg-primary-container selection:text-on-primary-fixed">
+
+  <!-- Scroll progress bar -->
+  <div id="progress-bar"></div>
+
+  <!-- Navigation -->
+  <header class="fixed top-0 w-full z-50 bg-background/50 backdrop-blur-xl border-b border-white/5">
+    <nav class="flex justify-between items-center h-20 px-margin-mobile md:px-gutter max-w-container-max mx-auto">
+      <div class="flex items-center gap-3">
+        <img alt="Attenzex Logo" class="h-10 w-10"
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9GFJtw7x9X5eUPk02IRceQBLfANB_Z0xUpxGEn5_ZfzXs4GKiyqrTw9OSwsjmiatayYB9KUVrIChV2xtrseU7C5fNOPlXW9w5ZWCpdehVuNYt7z0z8hRH5hLKvrKf0v1XDRKokr9_OSP9FbqjChYmoxw_JPHgyu9SgU4Crdd2NikPe58IC2gmYIAvxpRMnR17M3Jid5yOjm51BQLZINcMPmqvYwOlsyGq3VRkw_c4E448Ku2OvYB4VwFed9i4riHZ2A" />
+        <span class="font-mono text-2xl font-black tracking-tighter text-primary-fixed">ATTENZEX</span>
+      </div>
+
+      <!-- Desktop Links -->
+      <div class="hidden md:flex items-center gap-stack-lg">
+        <a class="text-secondary hover:text-primary-fixed transition-colors font-mono text-xs tracking-wider"
+          href="#features">FEATURES</a>
+        <a class="text-secondary hover:text-primary-fixed transition-colors font-mono text-xs tracking-wider"
+          href="#how-it-works">HOW IT WORKS</a>
+        <a class="text-secondary hover:text-primary-fixed transition-colors font-mono text-xs tracking-wider"
+          href="#faq">FAQ</a>
+        <button
+          class="btn-download bg-primary-container text-on-primary-fixed font-bold px-6 py-2 rounded-lg scale-95 active:scale-90 transition-transform neon-glow">GET
+          APP</button>
+      </div>
+
+      <!-- Hamburger Menu Button -->
+      <button id="hamburger-btn" class="md:hidden text-primary-fixed p-2">
+        <span class="material-symbols-outlined text-3xl">menu</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Mobile Dropdown Navigation Menu -->
+  <div id="mobile-menu"
+    class="fixed top-0 left-0 w-full bg-background border-b border-primary-container/20 z-40 pt-24 pb-8 px-margin-mobile flex flex-col gap-6 md:hidden">
+    <a class="text-on-background hover:text-primary-fixed transition-colors font-mono text-sm tracking-wider py-2"
+      href="#features">FEATURES</a>
+    <a class="text-on-background hover:text-primary-fixed transition-colors font-mono text-sm tracking-wider py-2"
+      href="#how-it-works">HOW IT WORKS</a>
+    <a class="text-on-background hover:text-primary-fixed transition-colors font-mono text-sm tracking-wider py-2"
+      href="#faq">FAQ</a>
+    <button
+      class="btn-download bg-primary-container text-black font-bold py-3 rounded-lg text-center neon-glow w-full mt-4">GET
+      APP</button>
+  </div>
+
+  <main class="relative z-10">
+    <!-- Hero Section -->
+    <section class="pt-40 pb-section-gap px-margin-mobile max-w-container-max mx-auto">
+      <div class="grid md:grid-cols-12 gap-stack-lg items-center">
+        <div class="space-y-stack-lg md:col-span-7">
+          <div
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container border border-primary-container/20">
+            <span class="relative flex h-2 w-2">
+              <span
+                class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-container opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-primary-container"></span>
+            </span>
+            <span class="font-mono text-xs text-primary-container font-bold tracking-wider">VERSION 2.0 LIVE</span>
+          </div>
+          <h1 class="font-display-lg text-4xl md:text-6xl font-black text-white leading-tight">
+            Never Worry About <span class="text-primary-fixed">Attendance</span> Again.
+          </h1>
+          <p class="text-secondary text-lg md:text-xl max-w-lg leading-relaxed">
+            Attenzex uses AI to instantly import your university timetable, track attendance automatically, and tell you
+            exactly when you're safe—or when you're in danger.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 pt-4">
+            <button
+              class="btn-download bg-primary-container text-black font-bold px-8 py-4 rounded-lg flex items-center justify-center gap-3 hover:scale-105 active:scale-95 transition-all neon-glow">
+              <span class="material-symbols-outlined">download</span>
+              Download APK Now
+            </button>
+            <a href="#how-it-works"
+              class="glass-card text-primary-fixed font-bold px-8 py-4 rounded-lg flex items-center justify-center gap-3 hover:bg-white/5 transition-all">
+              <span class="material-symbols-outlined">play_circle</span>
+              How it Works
+            </a>
+          </div>
+        </div>
+
+        <!-- Phone Mockup with Animated Scan Line & Real QR Code -->
+        <div class="relative flex flex-col items-center justify-center md:col-span-5 pt-12 md:pt-0">
+          <div class="absolute inset-0 bg-primary-container/20 blur-[100px] rounded-full"></div>
+
+          <!-- Mockup Container -->
+          <div class="relative z-20 w-full max-w-[300px]">
+            <div class="scan-line"></div>
+            <img alt="Attenzex App Dashboard" class="w-full drop-shadow-2xl" src="./dashboard.svg" />
+          </div>
+
+          <!-- Dynamic QR Code Card -->
+          <div class="mt-8 z-20 glass-card p-4 rounded-lg flex items-center gap-4 w-full max-w-[280px]">
+            <div id="qrcode-container" class="bg-white p-2 rounded-lg inline-block"></div>
+            <div class="flex-1">
+              <h5 class="text-white text-xs font-bold font-mono">SCAN TO GET THE APP</h5>
+              <p class="text-secondary text-[10px] mt-1">Point your phone camera here to get direct APK download</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Section -->
+    <section class="py-section-gap px-margin-mobile max-w-container-max mx-auto" id="features">
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-gutter">
+        <div class="glass-card p-6 rounded-lg flex flex-col gap-4">
+          <span class="material-symbols-outlined text-primary-fixed text-4xl">bolt</span>
+          <h3 class="font-bold text-white text-sm">AI Timetable Import</h3>
+        </div>
+        <div class="glass-card p-6 rounded-lg flex flex-col gap-4">
+          <span class="material-symbols-outlined text-primary-fixed text-4xl">trending_up</span>
+          <h3 class="font-bold text-white text-sm">Smart Tracking</h3>
+        </div>
+        <div class="glass-card p-6 rounded-lg flex flex-col gap-4">
+          <span class="material-symbols-outlined text-primary-fixed text-4xl">psychology</span>
+          <h3 class="font-bold text-white text-sm">AI Powered</h3>
+        </div>
+        <div class="glass-card p-6 rounded-lg flex flex-col gap-4">
+          <span class="material-symbols-outlined text-primary-fixed text-4xl">lock</span>
+          <h3 class="font-bold text-white text-sm">Private Storage</h3>
+        </div>
+        <div class="glass-card p-6 rounded-lg flex flex-col gap-4">
+          <span class="material-symbols-outlined text-primary-fixed text-4xl">ads_click</span>
+          <h3 class="font-bold text-white text-sm">99% Accurate</h3>
+        </div>
+        <div class="glass-card p-6 rounded-lg flex flex-col gap-4">
+          <span class="material-symbols-outlined text-primary-fixed text-4xl">offline_bolt</span>
+          <h3 class="font-bold text-white text-sm">Offline Friendly</h3>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature Showcase -->
+    <section class="py-section-gap px-margin-mobile bg-surface-container-lowest/50">
+      <div class="max-w-container-max mx-auto space-y-section-gap">
+        <!-- Parser -->
+        <div class="grid md:grid-cols-2 gap-stack-lg items-center">
+          <div class="space-y-stack-md order-2 md:order-1">
+            <h2 class="font-display-lg text-3xl md:text-4xl font-bold text-white">AI Timetable Parser.</h2>
+            <p class="text-secondary text-lg">Upload any image or PDF. Our Gemini-powered engine extracts every class,
+              room, and timing instantly. No manual typing required.</p>
+            <ul class="space-y-3 pt-2">
+              <li class="flex items-center gap-3 text-primary-fixed"><span
+                  class="material-symbols-outlined text-sm">check_circle</span> Any format supported</li>
+              <li class="flex items-center gap-3 text-primary-fixed"><span
+                  class="material-symbols-outlined text-sm">check_circle</span> Multi-terminal sync</li>
+            </ul>
+          </div>
+          <div class="glass-card p-4 rounded-xl order-1 md:order-2">
+            <img alt="Timetable Parser" class="rounded-lg w-full" src="./Schedule.svg" />
+          </div>
+        </div>
+
+        <!-- Dashboard -->
+        <div class="grid md:grid-cols-2 gap-stack-lg items-center">
+          <div class="glass-card p-4 rounded-xl">
+            <img alt="Monthly Dashboard View" class="rounded-lg w-full" src="./Monthly.svg" />
+          </div>
+          <div class="space-y-stack-md">
+            <h2 class="font-display-lg text-3xl md:text-4xl font-bold text-white">Your Command Center.</h2>
+            <p class="text-secondary text-lg">Mark present or absent in one tap. The dashboard gives you a bird's-eye
+              view of your day, showing exactly what's next and where.</p>
+            <div class="flex gap-4 pt-2">
+              <span
+                class="px-3 py-1 bg-primary-container/20 text-primary-container rounded-full text-xs font-bold border border-primary-container/30">SAFE
+                TO SKIP</span>
+              <span
+                class="px-3 py-1 bg-red-500/20 text-red-400 rounded-full text-xs font-bold border border-red-500/30">DANGER
+                ZONE</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Analytics & Logs -->
+        <div class="grid md:grid-cols-2 gap-stack-lg items-center">
+          <div class="space-y-stack-md order-2 md:order-1">
+            <h2 class="font-display-lg text-3xl md:text-4xl font-bold text-white">Deep Analytics &amp; History.</h2>
+            <p class="text-secondary text-lg">Detailed logs of every session. See your attendance trends over months and
+              manage historic data for accurate percentage tracking.</p>
+            <div class="glass-card p-6 rounded-lg inline-block pt-2">
+              <div class="text-3xl font-black text-primary-fixed">100%</div>
+              <div class="text-xs text-secondary font-mono tracking-wider">SEMESTER GOAL</div>
+            </div>
+          </div>
+          <div class="glass-card p-4 rounded-xl order-1 md:order-2">
+            <img alt="Old Logs Management" class="rounded-lg w-full" src="./Old.svg" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works (Scroll animated) -->
+    <section class="py-section-gap px-margin-mobile" id="how-it-works">
+      <div class="max-w-container-max mx-auto">
+        <h2 class="text-center font-display-lg text-3xl md:text-4xl font-bold mb-16 text-white">5 Steps to Freedom</h2>
+
+        <div class="grid md:grid-cols-5 gap-stack-lg">
+          <div class="step-card glass-card p-8 rounded-lg relative overflow-hidden group">
+            <div class="absolute -right-4 -top-4 text-8xl font-black text-white/5 font-mono">1</div>
+            <span class="material-symbols-outlined text-primary-fixed mb-4 text-3xl">download</span>
+            <h4 class="font-bold mb-2">Download</h4>
+            <p class="text-xs text-secondary">Get the app direct link</p>
+          </div>
+          <div class="step-card glass-card p-8 rounded-lg relative overflow-hidden">
+            <div class="absolute -right-4 -top-4 text-8xl font-black text-white/5 font-mono">2</div>
+            <span class="material-symbols-outlined text-primary-fixed mb-4 text-3xl">file_upload</span>
+            <h4 class="font-bold mb-2">Import</h4>
+            <p class="text-xs text-secondary">Snap a photo of your schedule</p>
+          </div>
+          <div class="step-card glass-card p-8 rounded-lg relative overflow-hidden">
+            <div class="absolute -right-4 -top-4 text-8xl font-black text-white/5 font-mono">3</div>
+            <span class="material-symbols-outlined text-primary-fixed mb-4 text-3xl">verified</span>
+            <h4 class="font-bold mb-2">Verify</h4>
+            <p class="text-xs text-secondary">Check the AI parsing</p>
+          </div>
+          <div class="step-card glass-card p-8 rounded-lg relative overflow-hidden">
+            <div class="absolute -right-4 -top-4 text-8xl font-black text-white/5 font-mono">4</div>
+            <span class="material-symbols-outlined text-primary-fixed mb-4 text-3xl">notifications_active</span>
+            <h4 class="font-bold mb-2">Track</h4>
+            <p class="text-xs text-secondary">Receive smart reminders</p>
+          </div>
+          <div class="step-card glass-card p-8 rounded-lg relative overflow-hidden border-primary-container/40">
+            <div class="absolute -right-4 -top-4 text-8xl font-black text-white/5 font-mono">5</div>
+            <span class="material-symbols-outlined text-primary-fixed mb-4 text-3xl">celebration</span>
+            <h4 class="font-bold mb-2">Stay Safe</h4>
+            <p class="text-xs text-secondary">Enjoy total peace of mind</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section class="py-section-gap px-margin-mobile">
+      <div class="max-w-[800px] mx-auto overflow-hidden rounded-lg border border-white/10 glass-card">
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-surface-container">
+            <tr>
+              <th class="p-6 font-display-lg text-lg text-white">Manual Tracking</th>
+              <th class="p-6 font-display-lg text-lg text-primary-fixed text-right">Attenzex AI</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/5">
+            <tr>
+              <td class="p-6 text-secondary">Manual Data Entry</td>
+              <td class="p-6 text-primary-fixed text-right flex items-center justify-end gap-2">
+                AI Image Import <span class="material-symbols-outlined">check_circle</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="p-6 text-secondary">Guesses Skip Safety</td>
+              <td class="p-6 text-primary-fixed text-right flex items-center justify-end gap-2">
+                Math-Proof Safety <span class="material-symbols-outlined">check_circle</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="p-6 text-secondary">Basic Lists</td>
+              <td class="p-6 text-primary-fixed text-right flex items-center justify-end gap-2">
+                Monthly Heatmaps <span class="material-symbols-outlined">check_circle</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="p-6 text-secondary">Forget to log</td>
+              <td class="p-6 text-primary-fixed text-right flex items-center justify-end gap-2">
+                Smart Reminders <span class="material-symbols-outlined">check_circle</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-section-gap px-margin-mobile" id="faq">
+      <div class="max-w-[700px] mx-auto space-y-4">
+        <h2 class="text-center font-display-lg text-3xl font-bold mb-12 text-white">Common Questions</h2>
+        <details class="glass-card rounded-lg group">
+          <summary class="p-6 flex items-center justify-between cursor-pointer list-none">
+            <span class="font-bold">How does the AI import work?</span>
+            <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+          </summary>
+          <div class="px-6 pb-6 text-secondary text-sm">
+            Attenzex uses Gemini Vision to "read" your timetable images or PDFs. It identifies text, grids, and
+            time-blocks, mapping them to a digital calendar automatically.
+          </div>
+        </details>
+        <details class="glass-card rounded-lg group">
+          <summary class="p-6 flex items-center justify-between cursor-pointer list-none">
+            <span class="font-bold">Is my data private?</span>
+            <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+          </summary>
+          <div class="px-6 pb-6 text-secondary text-sm">
+            Yes. All attendance logs are stored locally on your device. We do not track your location or store personal
+            academic schedules on our servers.
+          </div>
+        </details>
+        <details class="glass-card rounded-lg group">
+          <summary class="p-6 flex items-center justify-between cursor-pointer list-none">
+            <span class="font-bold">What if my schedule changes?</span>
+            <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+          </summary>
+          <div class="px-6 pb-6 text-secondary text-sm">
+            You can manually edit any entry, add extra classes, or re-run the AI parser anytime the university updates
+            your timetable.
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="py-section-gap px-margin-mobile">
+      <div class="max-w-container-max mx-auto text-center relative">
+        <div class="absolute inset-0 bg-primary-container/10 blur-[150px] rounded-full"></div>
+        <div class="relative z-10 glass-card p-12 md:p-24 rounded-xl border-primary-container/20">
+          <img alt="Logo" class="mx-auto h-20 w-20 mb-8"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMv_pvjY3NmhSMVb06RXcykwAUEzHB-1L9Bh0Wju9XftsFmfUvmyyayZT7cX7wJjq0r1V3ayQfQdoMrT_BmBOYWilr-OceMx0SwP8oKyY0IquG2ssBy1XhV2W7wJUcZHBpvia6DMqmR28SZgo3Ww1j0aHEmJXHL0OzbQ6VEtj8DFWLjDiomSe197oH9dKwX420XL5dkKthwe2HuAMpTxnOse79J5ct5VsbvP68ttou-pIsjMmyEWsku0WjbZaNMWBhpA" />
+          <h2 class="font-display-lg text-4xl md:text-5xl font-black text-white mb-8">Take Control of Your
+            <br />Attendance.
+          </h2>
+          <p class="text-secondary max-w-lg mx-auto mb-12 text-lg">Join thousands of students who never have to worry
+            about attendance percentages again.</p>
+          <button
+            class="btn-download bg-primary-container text-black font-extrabold text-xl px-12 py-6 rounded-lg hover:scale-105 active:scale-95 transition-all neon-glow">
+            Download Attenzex Today
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-surface-container-lowest border-t border-white/5 py-section-gap px-margin-mobile">
+    <div class="max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center gap-stack-lg">
+      <div class="flex flex-col items-center md:items-start gap-4">
+        <div class="flex items-center gap-3">
+          <img alt="Logo" class="h-8 w-8"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMq3Y8NI1Op5QDtfaAv9yH3lROi55Gwz7ZQkBKPFnYxdeG1Y4pLs3RfOIzFInFYgdkstOkazPHEgrU92sdisenId-g4O24Y7BnWiFOkB_Wu93DwRhiaApA53VZtmzCtvyuRhjX0Qhijd-MPSjsUm-3rDE5mZEC5JiW4CnNqGTNR2pi13fYCqPpdCJq3yTm0vCP62R09GraijzDwCqmXPDjjwYzZAzhgMQUHme7CfllpI_glhlfH91ioSDOMnuJBMs9wA" />
+          <span class="font-mono text-xl text-primary-fixed">ATTENZEX</span>
+        </div>
+        <p class="text-secondary font-body-sm text-body-sm text-center md:text-left">
+          © 2026 Attenzex. Built for the future of productivity.
+        </p>
+        <p class="text-secondary font-mono text-[11px] tracking-wider text-center md:text-left mt-1">
+          CONTACT US: <a href="mailto:attenzex@gmail.com" class="text-primary-fixed hover:underline">attenzex@gmail.com</a>
+        </p>
+      </div>
+      <div class="flex gap-stack-lg">
+        <a class="text-secondary hover:text-primary-fixed transition-colors font-mono text-xs tracking-wider"
+          href="#features">FEATURES</a>
+        <a class="text-secondary hover:text-primary-fixed transition-colors font-mono text-xs tracking-wider"
+          href="privacy.html">PRIVACY</a>
+        <a class="text-secondary hover:text-primary-fixed transition-colors font-mono text-xs tracking-wider"
+          href="terms.html">TERMS</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal for direct APK download waitlist -->
+  <div id="download-modal"
+    class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="glass-card max-w-[450px] w-full mx-4 p-8 rounded-xl border border-primary-container/20 relative">
+      <button id="close-modal-btn" class="absolute top-4 right-4 text-secondary hover:text-white p-2">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+      <h3 class="text-2xl font-black text-primary-fixed mb-4">APK Coming Soon</h3>
+      <p class="text-secondary text-sm mb-6 leading-relaxed">
+        We are completing final builds of Attenzex. Leave your email address below, and we will notify you the exact
+        second the direct APK download goes live!
+      </p>
+      <form id="email-form" class="space-y-4">
+        <div>
+          <input id="email-input" type="email" placeholder="Enter your email" required
+            class="w-full bg-background border border-white/10 rounded-lg px-4 py-3 text-white placeholder-secondary focus:border-primary-fixed focus:ring-1 focus:ring-primary-fixed outline-none transition-colors" />
+        </div>
+        <button type="submit"
+          class="w-full bg-primary-container text-black font-extrabold py-3 rounded-lg hover:scale-[1.02] active:scale-[0.98] transition-transform neon-glow">
+          Notify Me
+        </button>
+      </form>
+      <div id="form-success-msg" class="hidden text-primary-fixed font-bold text-center mt-4 text-sm">
+        Successfully registered! We'll stay in touch.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. Navbar Scrolled Opacity
+    window.addEventListener('scroll', () => {
+      const header = document.querySelector('header');
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // 2. Scroll Progress Bar
+    window.addEventListener('scroll', () => {
+      const progressBar = document.getElementById('progress-bar');
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      progressBar.style.width = scrolled + "%";
+    });
+
+    // 3. Smooth Scroll anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          targetElement.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+          // Close mobile menu if open
+          document.getElementById('mobile-menu').classList.remove('open');
+        }
+      });
+    });
+
+    // 4. "How it Works" Steps Animation using Intersection Observer
+    const stepCards = document.querySelectorAll('.step-card');
+    const observerOptions = {
+      root: null,
+      threshold: 0.15,
+      rootMargin: "0px"
+    };
+
+    const observer = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('appear');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    stepCards.forEach(card => observer.observe(card));
+
+    // 5. Download Modal & local storage storage
+    const downloadBtns = document.querySelectorAll('.btn-download, button:contains("Download")');
+    const modal = document.getElementById('download-modal');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+    const emailForm = document.getElementById('email-form');
+    const emailInput = document.getElementById('email-input');
+    const successMsg = document.getElementById('form-success-msg');
+
+    const showModal = () => {
+      modal.classList.remove('opacity-0', 'pointer-events-none');
+      emailInput.focus();
+    };
+
+    const hideModal = () => {
+      modal.classList.add('opacity-0', 'pointer-events-none');
+      emailForm.reset();
+      emailForm.classList.remove('hidden');
+      successMsg.classList.add('hidden');
+    };
+
+    // Attach to all elements matching download trigger
+    document.body.addEventListener('click', (e) => {
+      if (e.target.closest('.btn-download') || (e.target.tagName === 'BUTTON' && e.target.innerText.includes('Download'))) {
+        e.preventDefault();
+        showModal();
+      }
+    });
+
+    closeModalBtn.addEventListener('click', hideModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) hideModal();
+    });
+
+    emailForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = emailInput.value.trim();
+      if (email) {
+        // Fetch existing waitlist
+        let waitlist = JSON.parse(localStorage.getItem('attenzex_emails') || '[]');
+        if (!waitlist.includes(email)) {
+          waitlist.push(email);
+          localStorage.setItem('attenzex_emails', JSON.stringify(waitlist));
+        }
+        emailForm.classList.add('hidden');
+        successMsg.classList.remove('hidden');
+        setTimeout(hideModal, 2000);
+      }
+    });
+
+    // 6. QR Code Generation pointing to a placeholder
+    const generateQRCode = () => {
+      const container = document.getElementById('qrcode-container');
+      container.innerHTML = ''; // Clear container
+      new QRCode(container, {
+        text: "https://com.jatishnarula8.attenzex/download-apk",
+        width: 80,
+        height: 80,
+        colorDark: "#0d0f0e",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+      });
+    };
+    generateQRCode();
+
+    // 7. Mobile Hamburger Menu Toggle
+    const hamburgerBtn = document.getElementById('hamburger-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    hamburgerBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+      const icon = hamburgerBtn.querySelector('span');
+      if (mobileMenu.classList.contains('open')) {
+        icon.textContent = 'close';
+      } else {
+        icon.textContent = 'menu';
+      }
+    });
+  </script>
+</body>
+
+</html>

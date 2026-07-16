@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Privacy Policy — Attenzex</title>
+  
+  <!-- Load Space Mono and DM Sans from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface": "#141716",
+            "surface-dim": "#141716",
+            "background": "#0d0f0e",
+            "primary-fixed": "#00ffc2",
+            "on-background": "#e8ede9",
+            "primary-container": "#00ffc2",
+            "on-primary-fixed": "#0d0f0e",
+            "on-primary-container": "#0d0f0e",
+            "secondary": "#4a5e4e",
+            "text-muted": "#4a5e4e",
+            "surface-container": "#141716",
+            "surface-container-lowest": "#0d0f0e"
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "12px",
+            "xl": "24px",
+            "24": "24px",
+            "full": "9999px"
+          },
+          fontFamily: {
+            "sans": ["DM Sans", "sans-serif"],
+            "mono": ["Space Mono", "monospace"],
+            "label-caps": ["Space Mono", "monospace"]
+          }
+        },
+      },
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0d0f0e;
+      --surface: #141716;
+      --primary: #00ffc2;
+      --text: #e8ede9;
+      --text-muted: #4a5e4e;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    /* Glass card design with neon green border glow */
+    .glass-card {
+      background: rgba(20, 23, 22, 0.85);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(0, 255, 194, 0.12);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #191e1c;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--primary);
+    }
+  </style>
+</head>
+<body class="font-sans text-on-background selection:bg-primary-container selection:text-on-primary-fixed">
+
+  <!-- Navigation header -->
+  <header class="fixed top-0 w-full z-50 bg-background/50 backdrop-blur-xl border-b border-white/5">
+    <nav class="flex justify-between items-center h-20 px-margin-mobile md:px-gutter max-w-[800px] mx-auto">
+      <a class="flex items-center gap-3" href="index.html">
+        <img alt="Attenzex Logo" class="h-8 w-8" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9GFJtw7x9X5eUPk02IRceQBLfANB_Z0xUpxGEn5_ZfzXs4GKiyqrTw9OSwsjmiatayYB9KUVrIChV2xtrseU7C5fNOPlXW9w5ZWCpdehVuNYt7z0z8hRH5hLKvrKf0v1XDRKokr9_OSP9FbqjChYmoxw_JPHgyu9SgU4Crdd2NikPe58IC2gmYIAvxpRMnR17M3Jid5yOjm51BQLZINcMPmqvYwOlsyGq3VRkw_c4E448Ku2OvYB4VwFed9i4riHZ2A"/>
+        <span class="font-mono text-xl font-black tracking-tighter text-primary-fixed">ATTENZEX</span>
+      </a>
+      <a class="glass-card text-primary-fixed hover:bg-white/5 transition-colors font-mono text-xs px-4 py-2 rounded-lg flex items-center gap-2" href="index.html">
+        <span class="material-symbols-outlined text-sm">arrow_back</span> BACK TO HOME
+      </a>
+    </nav>
+  </header>
+
+  <main class="relative z-10 pt-32 pb-24 px-margin-mobile">
+    <article class="max-w-[800px] mx-auto glass-card p-8 md:p-12 rounded-xl">
+      <h1 class="font-sans text-3xl md:text-4xl font-black text-white mb-2">Privacy Policy</h1>
+      <p class="font-mono text-xs text-primary-fixed tracking-wider mb-8">LAST UPDATED: JULY 16, 2026</p>
+      
+      <div class="space-y-8 text-on-background/80 leading-relaxed text-sm md:text-base">
+        <p>
+          Attenzex ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, and share information when you use our mobile application ("App").
+        </p>
+
+        <section class="space-y-4">
+          <h2 class="text-xl font-bold text-white flex items-center gap-2 font-mono"><span class="text-primary-fixed text-sm">1.</span> Information We Collect</h2>
+          <ul class="list-disc pl-6 space-y-3">
+            <li>
+              <strong class="text-white">Account Data:</strong> When you sign up or log in, we collect your email address and authentication credentials via Supabase.
+            </li>
+            <li>
+              <strong class="text-white">Timetable Images & Data:</strong> If you use our AI parsing features, you may upload images of your university timetable. These images are processed using the Gemini API to parse schedules. We do not store your raw images permanently on our servers.
+            </li>
+            <li>
+              <strong class="text-white">Attendance & Calendar Logs:</strong> We store your class schedule, attendance status, and log records securely in your database profile (Supabase) to sync your calendar across devices.
+            </li>
+            <li>
+              <strong class="text-white">Payment Details:</strong> For premium upgrades, payments are processed securely through Razorpay. We do not store or collect your payment card details, UPI PINs, or bank account credentials. All payment details are provided directly to Razorpay.
+            </li>
+          </ul>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-xl font-bold text-white flex items-center gap-2 font-mono"><span class="text-primary-fixed text-sm">2.</span> How We Use Your Information</h2>
+          <p>We use the collected information to:</p>
+          <ul class="list-disc pl-6 space-y-2">
+            <li>Provide, operate, and maintain the App's features (such as syncing your attendance logs).</li>
+            <li>Process your timetable images using AI to generate class schedules.</li>
+            <li>Process premium purchases and verify payment signatures.</li>
+            <li>Communicate updates or provide support.</li>
+          </ul>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-xl font-bold text-white flex items-center gap-2 font-mono"><span class="text-primary-fixed text-sm">3.</span> Data Sharing & Third-Party Services</h2>
+          <p>We share data only with trusted third-party services necessary for the App to function:</p>
+          <ul class="list-disc pl-6 space-y-2">
+            <li><strong class="text-white">Supabase:</strong> For user database storage and authentication.</li>
+            <li><strong class="text-white">Google Gemini API:</strong> For parsing timetable schedule text from images.</li>
+            <li><strong class="text-white">Razorpay:</strong> For payment gateway processing.</li>
+          </ul>
+          <p>We do not sell, trade, or rent your personal information to third parties.</p>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-xl font-bold text-white flex items-center gap-2 font-mono"><span class="text-primary-fixed text-sm">4.</span> Security</h2>
+          <p>
+            We use industry-standard secure protocols (HTTPS, JWT authentication) to protect your data. However, please note that no method of transmission over the internet or electronic storage is 100% secure.
+          </p>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-xl font-bold text-white flex items-center gap-2 font-mono"><span class="text-primary-fixed text-sm">5.</span> Your Choices & Deleting Your Data</h2>
+          <p>
+            You can view, edit, or delete your attendance records within the App. If you wish to delete your account and all associated data permanently, you can request account deletion by contacting us at the support email listed below.
+          </p>
+        </section>
+
+        <section class="space-y-4 border-t border-white/5 pt-8">
+          <h2 class="text-xl font-bold text-white flex items-center gap-2 font-mono"><span class="text-primary-fixed text-sm">6.</span> Contact Us</h2>
+          <p>If you have any questions about this Privacy Policy, please contact us at:</p>
+          <div class="glass-card p-4 rounded-lg inline-block">
+            <p class="font-mono text-sm text-primary-fixed">Support Email: <a href="mailto:attenzex@gmail.com" class="hover:underline">attenzex@gmail.com</a></p>
+          </div>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="border-t border-white/5 py-12 px-margin-mobile text-center text-xs text-secondary">
+    <div class="max-w-[800px] mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+      <p>© 2026 Attenzex. All rights reserved.</p>
+      <a class="hover:text-primary-fixed transition-colors font-mono tracking-wider" href="index.html">BACK TO LANDING PAGE</a>
+    </div>
+  </footer>
+</body>
+</html>
