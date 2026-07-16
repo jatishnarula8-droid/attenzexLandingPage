@@ -242,9 +242,9 @@
           href="#how-it-works">HOW IT WORKS</a>
         <a class="text-secondary hover:text-primary-fixed transition-colors font-mono text-xs tracking-wider"
           href="#faq">FAQ</a>
-        <button
-          class="btn-download bg-primary-container text-on-primary-fixed font-bold px-6 py-2 rounded-lg scale-95 active:scale-90 transition-transform neon-glow">GET
-          APP</button>
+        <a href="https://drive.google.com/drive/my-drive" target="_blank"
+          class="bg-primary-container text-on-primary-fixed font-bold px-6 py-2 rounded-lg scale-95 active:scale-90 transition-transform neon-glow flex items-center justify-center">GET
+          APP</a>
       </div>
 
       <!-- Hamburger Menu Button -->
@@ -263,9 +263,9 @@
       href="#how-it-works">HOW IT WORKS</a>
     <a class="text-on-background hover:text-primary-fixed transition-colors font-mono text-sm tracking-wider py-2"
       href="#faq">FAQ</a>
-    <button
-      class="btn-download bg-primary-container text-black font-bold py-3 rounded-lg text-center neon-glow w-full mt-4">GET
-      APP</button>
+    <a href="https://drive.google.com/drive/my-drive" target="_blank"
+      class="bg-primary-container text-black font-bold py-3 rounded-lg text-center neon-glow w-full mt-4 flex items-center justify-center">GET
+      APP</a>
   </div>
 
   <main class="relative z-10">
@@ -290,11 +290,11 @@
             exactly when you're safe—or when you're in danger.
           </p>
           <div class="flex flex-col sm:flex-row gap-4 pt-4">
-            <button
-              class="btn-download bg-primary-container text-black font-bold px-8 py-4 rounded-lg flex items-center justify-center gap-3 hover:scale-105 active:scale-95 transition-all neon-glow">
+            <a href="https://drive.google.com/drive/my-drive" target="_blank"
+              class="bg-primary-container text-black font-bold px-8 py-4 rounded-lg flex items-center justify-center gap-3 hover:scale-105 active:scale-95 transition-all neon-glow">
               <span class="material-symbols-outlined">download</span>
               Download APK Now
-            </button>
+            </a>
             <a href="#how-it-works"
               class="glass-card text-primary-fixed font-bold px-8 py-4 rounded-lg flex items-center justify-center gap-3 hover:bg-white/5 transition-all">
               <span class="material-symbols-outlined">play_circle</span>
@@ -543,10 +543,10 @@
           </h2>
           <p class="text-secondary max-w-lg mx-auto mb-12 text-lg">Join thousands of students who never have to worry
             about attendance percentages again.</p>
-          <button
-            class="btn-download bg-primary-container text-black font-extrabold text-xl px-12 py-6 rounded-lg hover:scale-105 active:scale-95 transition-all neon-glow">
+          <a href="https://drive.google.com/drive/my-drive" target="_blank"
+            class="bg-primary-container text-black font-extrabold text-xl px-12 py-6 rounded-lg hover:scale-105 active:scale-95 transition-all neon-glow flex items-center justify-center">
             Download Attenzex Today
-          </button>
+          </a>
         </div>
       </div>
     </section>
@@ -684,13 +684,7 @@
       successMsg.classList.add('hidden');
     };
 
-    // Attach to all elements matching download trigger
-    document.body.addEventListener('click', (e) => {
-      if (e.target.closest('.btn-download') || (e.target.tagName === 'BUTTON' && e.target.innerText.includes('Download'))) {
-        e.preventDefault();
-        showModal();
-      }
-    });
+
 
     closeModalBtn.addEventListener('click', hideModal);
     modal.addEventListener('click', (e) => {
