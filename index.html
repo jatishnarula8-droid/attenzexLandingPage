@@ -314,21 +314,13 @@
             <img alt="Attenzex App Dashboard" class="w-full drop-shadow-2xl" src="./dashboard.svg" />
           </div>
 
-          <!-- Dynamic QR Code Card -->
-          <div class="mt-8 z-20 glass-card p-4 rounded-lg flex items-center gap-4 w-full max-w-[280px]">
-            <div id="qrcode-container" class="bg-white p-2 rounded-lg inline-block"></div>
-            <div class="flex-1">
-              <h5 class="text-white text-xs font-bold font-mono">SCAN TO GET THE APP</h5>
-              <p class="text-secondary text-[10px] mt-1">Point your phone camera here to get direct APK download</p>
-            </div>
-          </div>
         </div>
       </div>
     </section>
 
     <!-- Trust Section -->
     <section class="py-section-gap px-margin-mobile max-w-container-max mx-auto" id="features">
-      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-gutter">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter">
         <div class="glass-card p-6 rounded-lg flex flex-col gap-4">
           <span class="material-symbols-outlined text-primary-fixed text-4xl">bolt</span>
           <h3 class="font-bold text-white text-sm">AI Timetable Import</h3>
@@ -344,14 +336,6 @@
         <div class="glass-card p-6 rounded-lg flex flex-col gap-4">
           <span class="material-symbols-outlined text-primary-fixed text-4xl">lock</span>
           <h3 class="font-bold text-white text-sm">Private Storage</h3>
-        </div>
-        <div class="glass-card p-6 rounded-lg flex flex-col gap-4">
-          <span class="material-symbols-outlined text-primary-fixed text-4xl">ads_click</span>
-          <h3 class="font-bold text-white text-sm">99% Accurate</h3>
-        </div>
-        <div class="glass-card p-6 rounded-lg flex flex-col gap-4">
-          <span class="material-symbols-outlined text-primary-fixed text-4xl">offline_bolt</span>
-          <h3 class="font-bold text-white text-sm">Offline Friendly</h3>
         </div>
       </div>
     </section>
@@ -708,20 +692,7 @@
       }
     });
 
-    // 6. QR Code Generation pointing to a placeholder
-    const generateQRCode = () => {
-      const container = document.getElementById('qrcode-container');
-      container.innerHTML = ''; // Clear container
-      new QRCode(container, {
-        text: "https://com.jatishnarula8.attenzex/download-apk",
-        width: 80,
-        height: 80,
-        colorDark: "#0d0f0e",
-        colorLight: "#ffffff",
-        correctLevel: QRCode.CorrectLevel.H
-      });
-    };
-    generateQRCode();
+
 
     // 7. Mobile Hamburger Menu Toggle
     const hamburgerBtn = document.getElementById('hamburger-btn');
