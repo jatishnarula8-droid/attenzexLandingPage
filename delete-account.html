@@ -1,18 +1,23 @@
 <!DOCTYPE html>
 <html class="dark" lang="en">
+
 <head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
   <title>Delete Account & Data — Attenzex</title>
   <link rel="icon" type="image/png" href="favicon.png" />
-  
+
   <!-- Load Space Mono and DM Sans from Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-  
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+    rel="stylesheet">
+
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
 
   <script id="tailwind-config">
     tailwind.config = {
@@ -73,32 +78,38 @@
       border: 1px solid rgba(0, 255, 194, 0.12);
       border-top: 1px solid rgba(255, 255, 255, 0.1);
     }
-    
+
     ::-webkit-scrollbar {
       width: 8px;
     }
+
     ::-webkit-scrollbar-track {
       background: var(--bg);
     }
+
     ::-webkit-scrollbar-thumb {
       background: #191e1c;
       border-radius: 4px;
     }
+
     ::-webkit-scrollbar-thumb:hover {
       background: var(--primary);
     }
   </style>
 </head>
+
 <body class="font-sans text-on-background selection:bg-primary-container selection:text-on-primary-fixed">
 
   <!-- Navigation header -->
   <header class="fixed top-0 w-full z-50 bg-background/50 backdrop-blur-xl border-b border-white/5">
     <nav class="flex justify-between items-center h-20 px-margin-mobile md:px-gutter max-w-[800px] mx-auto">
       <a class="flex items-center gap-3" href="index.html">
-        <img alt="Attenzex Logo" class="h-8 w-8" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9GFJtw7x9X5eUPk02IRceQBLfANB_Z0xUpxGEn5_ZfzXs4GKiyqrTw9OSwsjmiatayYB9KUVrIChV2xtrseU7C5fNOPlXW9w5ZWCpdehVuNYt7z0z8hRH5hLKvrKf0v1XDRKokr9_OSP9FbqjChYmoxw_JPHgyu9SgU4Crdd2NikPe58IC2gmYIAvxpRMnR17M3Jid5yOjm51BQLZINcMPmqvYwOlsyGq3VRkw_c4E448Ku2OvYB4VwFed9i4riHZ2A"/>
+        <img alt="Attenzex Logo" class="h-8 w-8"
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9GFJtw7x9X5eUPk02IRceQBLfANB_Z0xUpxGEn5_ZfzXs4GKiyqrTw9OSwsjmiatayYB9KUVrIChV2xtrseU7C5fNOPlXW9w5ZWCpdehVuNYt7z0z8hRH5hLKvrKf0v1XDRKokr9_OSP9FbqjChYmoxw_JPHgyu9SgU4Crdd2NikPe58IC2gmYIAvxpRMnR17M3Jid5yOjm51BQLZINcMPmqvYwOlsyGq3VRkw_c4E448Ku2OvYB4VwFed9i4riHZ2A" />
         <span class="font-mono text-xl font-black tracking-tighter text-primary-fixed">ATTENZEX</span>
       </a>
-      <a class="glass-card text-primary-fixed hover:bg-white/5 transition-colors font-mono text-xs px-4 py-2 rounded-lg flex items-center gap-2" href="index.html">
+      <a class="glass-card text-primary-fixed hover:bg-white/5 transition-colors font-mono text-xs px-4 py-2 rounded-lg flex items-center gap-2"
+        href="index.html">
         <span class="material-symbols-outlined text-sm">arrow_back</span> BACK TO HOME
       </a>
     </nav>
@@ -108,29 +119,34 @@
     <article class="max-w-[800px] mx-auto glass-card p-8 md:p-12 rounded-xl">
       <h1 class="font-sans text-3xl md:text-4xl font-black text-white mb-2">Account Deletion Request</h1>
       <p class="font-mono text-xs text-primary-fixed tracking-wider mb-8">DATA SAFETY INSTRUCTIONS</p>
-      
+
       <div class="space-y-8 text-on-background/80 leading-relaxed text-sm md:text-base">
         <p>
-          At Attenzex, you have full control over your data. You can request the permanent deletion of your account and all associated data at any time.
+          At Attenzex, you have full control over your data. You can request the permanent deletion of your account and
+          all associated data at any time.
         </p>
 
         <section class="space-y-4">
-          <h2 class="text-xl font-bold text-white flex items-center gap-2 font-mono"><span class="text-primary-fixed text-sm">1.</span> How to Delete Your Account (In-App)</h2>
+          <h2 class="text-xl font-bold text-white flex items-center gap-2 font-mono"><span
+              class="text-primary-fixed text-sm">1.</span> How to Delete Your Account (In-App)</h2>
           <p>The fastest way to delete your data is directly through the Attenzex app:</p>
           <ol class="list-decimal pl-6 space-y-3">
             <li>Open the <strong class="text-white">Attenzex</strong> app on your device.</li>
             <li>Tap on the <strong class="text-white">Settings</strong> icon in the bottom navigation bar.</li>
-            <li>Scroll down to the bottom of the Settings page to the <strong class="text-[#ff8d85]">Danger Zone</strong>.</li>
+            <li>Scroll down to the bottom of the Settings page to the <strong class="text-[#ff8d85]">Account
+                Deletion</strong>.</li>
             <li>Tap on the <strong class="text-white">Delete Account</strong> button.</li>
             <li>Confirm the prompt. Your account and all data will be permanently wiped immediately.</li>
           </ol>
         </section>
 
         <section class="space-y-4">
-          <h2 class="text-xl font-bold text-white flex items-center gap-2 font-mono"><span class="text-primary-fixed text-sm">2.</span> How to Request Deletion (Via Email)</h2>
+          <h2 class="text-xl font-bold text-white flex items-center gap-2 font-mono"><span
+              class="text-primary-fixed text-sm">2.</span> How to Request Deletion (Via Email)</h2>
           <p>If you no longer have the app installed, you can request account deletion by emailing our support team:</p>
           <ul class="list-disc pl-6 space-y-2">
-            <li>Send an email to: <a href="mailto:attenzex@gmail.com" class="text-primary-fixed hover:underline">attenzex@gmail.com</a></li>
+            <li>Send an email to: <a href="mailto:attenzex@gmail.com"
+                class="text-primary-fixed hover:underline">attenzex@gmail.com</a></li>
             <li>Subject line: <strong class="text-white">Account Deletion Request</strong></li>
             <li>Include the email address associated with your Attenzex account in the body of the email.</li>
             <li>We will process your request and delete your data within 7 business days.</li>
@@ -138,15 +154,18 @@
         </section>
 
         <section class="space-y-4">
-          <h2 class="text-xl font-bold text-white flex items-center gap-2 font-mono"><span class="text-primary-fixed text-sm">3.</span> What Data is Deleted?</h2>
+          <h2 class="text-xl font-bold text-white flex items-center gap-2 font-mono"><span
+              class="text-primary-fixed text-sm">3.</span> What Data is Deleted?</h2>
           <p>When you delete your account, the following data is permanently wiped from our servers:</p>
           <ul class="list-disc pl-6 space-y-2">
             <li><strong class="text-white">Profile Data:</strong> Your name, email, branch, and section.</li>
             <li><strong class="text-white">Timetable Data:</strong> All your generated schedules and class details.</li>
-            <li><strong class="text-white">Attendance Logs:</strong> All historical attendance records and tracking data.</li>
+            <li><strong class="text-white">Attendance Logs:</strong> All historical attendance records and tracking
+              data.</li>
           </ul>
           <p>
-            <strong class="text-[#ff8d85]">Note:</strong> This action is strictly irreversible. Once deleted, your data cannot be recovered, and there is no additional retention period.
+            <strong class="text-[#ff8d85]">Note:</strong> This action is strictly irreversible. Once deleted, your data
+            cannot be recovered, and there is no additional retention period.
           </p>
         </section>
       </div>
@@ -156,8 +175,10 @@
   <footer class="border-t border-white/5 py-12 px-margin-mobile text-center text-xs text-secondary">
     <div class="max-w-[800px] mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
       <p>© 2026 Attenzex. All rights reserved.</p>
-      <a class="hover:text-primary-fixed transition-colors font-mono tracking-wider" href="index.html">BACK TO LANDING PAGE</a>
+      <a class="hover:text-primary-fixed transition-colors font-mono tracking-wider" href="index.html">BACK TO LANDING
+        PAGE</a>
     </div>
   </footer>
 </body>
+
 </html>
